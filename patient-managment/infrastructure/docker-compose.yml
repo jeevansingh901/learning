@@ -1,0 +1,53 @@
+version: "3.9"
+
+services:
+  localstack:
+    image: localstack/localstack-pro:4.7
+    container_name: localstack-pro
+    ports:
+      - "4566:4566"
+      - "4511-4520:4511-4520"   # Pro services range
+      - "4513:4513"             # Redis port you fixed earlier
+    environment:
+      # 👇 Add events here
+      - SERVICES=elasticache,ecs,servicediscovery,route53,elbv2,ec2,iam,logs,secretsmanager,cloudformation,kafka,s3,sts,lambda,rds,events
+
+      # Keep Redis/Kafka settings you already have
+      - EXTRA_PORTS=4513
+      - DEBUG=1
+      - PERSISTENCE=0
+      - LOCALSTACK_AUTH_TOKEN=ls-lIhoMEZa-8947-ciVa-2178-pOZaVaXec3ef
+
+      # Speed up MSK
+      - LS_PREINSTALL_PACKAGES=kafka
+      - MSK_STARTUP_TIMEOUT=600
+
+      # Kafka tuning
+      - KAFKA_HEAP_OPTS=-Xms256m -Xmx512m
+      - KAFKA_NUM_PARTITIONS=1
+      - KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR=1
+      - KAFKA_TRANSACTION_STATE_LOG_MIN_ISR=1
+
+      # Lambda
+      - LAMBDA_EXECUTOR=docker
+      - LAMBDA_REMOTE_DOCKER=false
+      - LAMBDA_REMOVE_CONTAINERS=true
+
+      # Networking
+      - DNS_ADDRESS=0
+
+      # Default creds/region
+      - AWS_DEFAULT_REGION=us-west-1
+      - AWS_ACCESS_KEY_ID=test
+      - AWS_SECRET_ACCESS_KEY=test
+
+    volumes:
+      - "./localstack:/var/lib/localstack"
+      - "/var/run/docker.sock:/var/run/docker.sock"
+
+    networks:
+      - localstack-net
+
+networks:
+  localstack-net:
+    driver: bridge

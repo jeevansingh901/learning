@@ -1,0 +1,1 @@
+/usr/lib/postgresql/17/bin/postgres "-p" "52613" "-D" "/var/lib/localstack/tmp/rds/postgres/000000000000/instance/000000000000/us-west-1/db-bf0af3ec/data" "-k" "/tmp/tmp1vdskpn0" "-h" "0.0.0.0" "-F" "-c" "logging_collector=off"

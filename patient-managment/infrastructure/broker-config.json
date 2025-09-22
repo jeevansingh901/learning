@@ -1,0 +1,11 @@
+{
+  "BrokerAZDistribution": "DEFAULT",
+  "InstanceType": "kafka.m5.large",
+  "ClientSubnets": [
+    "subnet-645c445e34ea0ad75",
+    "subnet-23117999fc9b9fdd9"
+  ],
+  "SecurityGroups": [
+    "sg-06a20c61ba8212375"
+  ]
+}

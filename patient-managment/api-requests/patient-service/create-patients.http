@@ -1,0 +1,13 @@
+### Create request for patient
+POST http://localhost:4000/patients
+Content-Type: application/json
+
+{
+"name":"Kafka Test",
+"email":"kafka_test@example234.com",
+"address":"Deorhi",
+"dateofBirth":"1955-09-09",
+"registeredDate":"2024-11-28"
+}
+
+###

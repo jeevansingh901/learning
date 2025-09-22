@@ -1,0 +1,5 @@
+### GET request to get All Patients
+GET http://localhost:4004/api/patients?sort=asc&size=2&page=1
+Authorization: Bearer {{token}}
+
+###

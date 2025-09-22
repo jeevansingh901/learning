@@ -1,0 +1,6 @@
+2025-09-07 18:57:13.953 UTC [4956] LOG:  starting PostgreSQL 17.6 (Debian 17.6-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+2025-09-07 18:57:13.953 UTC [4956] LOG:  listening on IPv4 address "0.0.0.0", port 52613
+2025-09-07 18:57:13.958 UTC [4956] LOG:  listening on Unix socket "/tmp/tmp1vdskpn0/.s.PGSQL.52613"
+2025-09-07 18:57:13.989 UTC [4959] LOG:  database system was shut down at 2025-09-07 18:57:10 UTC
+2025-09-07 18:57:14.031 UTC [4960] FATAL:  the database system is starting up
+2025-09-07 18:57:14.047 UTC [4956] LOG:  database system is ready to accept connections
